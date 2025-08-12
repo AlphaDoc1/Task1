@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart URL Shortener</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="url-box">
+    <h1>🔗 Your Personal URL Shortener</h1>
+    <form method="POST">
+      <input type="text" name="long_url" placeholder="Paste your long URL here..." required>
+      <button type="submit">Generate Short Link</button>
+    </form>
+
+    {% if short_url %}
+    <div class="shortened-section">
+      <p>✅ Here's your shortened link:</p>
+      <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
